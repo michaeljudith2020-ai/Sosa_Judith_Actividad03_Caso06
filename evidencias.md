@@ -2,9 +2,9 @@
 
 **Estudiante:** Judith Sosa  
 **Entorno:** Windows, Laragon, PHP y MySQL  
-**Fecha de ejecución:** [Completar]
+**Fecha de ejecución:** 9 de diciembre de 2026
 
-Usa resultados observados en tu PC. Guarda las capturas con los nombres indicados o adapta las rutas a tus archivos. Quita las marcas de comentario de cada imagen cuando exista el archivo.
+Pruebas ejecutadas desde el navegador y verificadas en MySQL con `sql/03-verificar.sql`.
 
 ## Prueba válida · 4 Cuadernos
 
@@ -12,14 +12,14 @@ Usa resultados observados en tu PC. Guarda las capturas con los nombres indicado
 - **Cuenta:** `ana` (Recepción).
 - **Pasos:** Abrir el sistema, iniciar sesión, verificar DO-05 abierta con 8 Cuadernos, seleccionar DO-05 y Cuadernos, ingresar 4 y pulsar **Guardar ingreso**. Ejecutar `sql/03-verificar.sql` en la terminal de MySQL.
 - **Resultado esperado:** La web muestra el nuevo ingreso de 4 unidades y el acumulado de 12 Cuadernos. MySQL muestra dos ingresos de Cuadernos, de 8 y 4 unidades.
-- **Resultado real:** [Completar con el mensaje, el ID del ingreso y el total observado].
-- **Estado posterior:** [Completar con el número de ingresos y el acumulado que muestra MySQL].
-- **Commit de la versión probada:** [Pegar hash].
-- **Evidencia:** `capturas/01-estado-inicial.png`, `capturas/02-ingreso-valido.png` y `capturas/03-mysql-ingreso.png`.
+- **Resultado real:** La aplicación mostró «Ingreso guardado.» para el ingreso **#2** de **4 cuadernos** en DO-05. El acumulado pasó de **8 a 12 cuadernos**..
+- **Estado posterior:** MySQL mostró dos ingresos de Cuadernos, de 8 y 4 unidades, con un acumulado de 12..
+- **Commit de la versión probada:** `d1cb90b`..
+- **Evidencia:** `capturas/01-estado-inicial.png`, `capturas/02-ingreso-valido.png` y `capturas/04-mysql-comparacion.png`.
 
-<!-- ![Estado inicial de DO-05 con 8 Cuadernos](capturas/01-estado-inicial.png) -->
-<!-- ![Confirmación del nuevo ingreso y acumulado](capturas/02-ingreso-valido.png) -->
-<!-- ![MySQL tras el ingreso válido](capturas/03-mysql-ingreso.png) -->
+![Estado inicial de DO-05 con 8 Cuadernos](capturas/01-estado-inicial.png)
+![Confirmación del nuevo ingreso y acumulado](capturas/02-ingreso-valido.png)
+La primera consulta de la [captura comparativa de MySQL](capturas/04-mysql-comparacion.png) muestra la inserción del ingreso de 4 cuadernos.
 
 ## Prueba de rechazo · 2 unidades de Ropa
 
@@ -27,13 +27,13 @@ Usa resultados observados en tu PC. Guarda las capturas con los nombres indicado
 - **Cuenta:** `ana` (Recepción).
 - **Pasos:** Tras la prueba válida, seleccionar DO-05 y Ropa, ingresar 2 y pulsar **Guardar ingreso**. Ejecutar de nuevo `sql/03-verificar.sql`.
 - **Resultado esperado:** La web indica que el artículo no está admitido. MySQL conserva los dos ingresos de Cuadernos y su acumulado de 12. Ropa queda con 0 ingresos.
-- **Resultado real:** [Completar con el mensaje exacto y las filas o totales observados].
-- **Estado posterior:** [Completar con la comparación de los datos antes y después del rechazo].
-- **Commit de la versión probada:** [Pegar hash].
-- **Evidencia:** `capturas/04-rechazo-ropa.png` y `capturas/05-mysql-rechazo.png`.
+- **Resultado real:** Al intentar guardar 2 unidades de Ropa en DO-05, la aplicación mostró «Ese tipo de artículo no está admitido en esta campaña.».
+- **Estado posterior:** Las dos consultas mostraron las mismas filas de Cuadernos (IDs 1 y 2, de 8 y 4 unidades respectivamente). El acumulado se mantuvo en 12 y Ropa quedó con 0 ingresos y 0 unidades..
+- **Commit de la versión probada:** `d1cb90b`..
+- **Evidencia:** `capturas/03-rechazo-ropa.png` y `capturas/04-mysql-comparacion.png`.
 
-<!-- ![Rechazo del artículo Ropa](capturas/04-rechazo-ropa.png) -->
-<!-- ![MySQL después del rechazo](capturas/05-mysql-rechazo.png) -->
+![Rechazo del artículo Ropa](capturas/03-rechazo-ropa.png)
+![Comparación de MySQL después del ingreso válido y del rechazo](capturas/04-mysql-comparacion.png)
 
 ## Dónde se valida la regla
 
@@ -44,5 +44,5 @@ Usa resultados observados en tu PC. Guarda las capturas con los nombres indicado
 ## Uso de IA
 
 - **Sugerencia recibida:** ChatGPT propuso verificar la aceptación del artículo en PHP y comparar las consultas de MySQL después de la prueba válida y del rechazo.
-- **Comprobación realizada:** [Describe lo que observaste al probar la sugerencia en tu PC].
-- **Ajuste realizado:** [Indica el ajuste que hiciste o, si la revisión no requirió cambios, explica qué decisión mantuviste y qué resultado la respaldó].
+- **Comprobación realizada:** El registro de Cuadernos se guardó y aumentó el acumulado a 12. El intento con Ropa fue rechazado y la comparación en MySQL mostró que los registros se conservaron..
+- **Ajuste realizado:** Se mantuvo la validación de artículos por campaña en PHP. El rechazo en el navegador y las dos consultas de MySQL respaldan esa decisión. Para la entrega se organizaron y enlazaron las capturas en la bitácora..
